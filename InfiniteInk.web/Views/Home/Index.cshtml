@@ -1,0 +1,124 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> signInManager
+@inject UserManager<IdentityUser> userManager
+
+@model InfiniteInk.web.Models.ViewModels.HomeViewModel
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+
+<style>
+    h1{
+        color: #66A5AD;
+    }
+   
+.hi{
+        background-color:#97BC62;
+    }
+
+    .btn-dark {
+        background-color: #5cb85c;
+        border-color: #4cae4c;
+    }
+
+    .btn-dark:hover {
+        background-color: #449d44;
+        border-color: #398439;
+    }
+
+    
+
+    
+</style>
+
+<div class="container col-xxl-8 px-4 py-5">
+    <div class="row align-items-center g-5 py-5">
+        <div class="col-12 col-lg-6">
+            <h1 class="display-5 fw-bold lh-1 mb-3">
+                InfiniteInk - Your Gateway to discovery.
+            </h1>
+            <p class="lead">
+                 
+
+Welcome to InfiniteInk, your sanctuary for inspiration and 
+enjoyment through the power of words. Dive into our diverse content, 
+from thought-provoking articles to captivating stories. Explore, engage,
+and enjoy the journey of reading. InfiniteInk - your endless source of inspiration.
+
+            </p>
+        </div>
+
+        <div class="col-12 col-lg-6">
+            <img src="https://images.pexels.com/photos/3098619/pexels-photo-3098619.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+                 alt="Bloggie - Dev blogs" 
+                 class="d-block mx-lg-auto img-fluid"  width="300"/>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-6">
+                @if (Model != null && Model.Tags.Any())
+                {
+                    foreach (var tag in Model.Tags)
+                    {
+                        <span class="badge bg-dark me-1">
+                            @tag.Name
+                        </span>
+                    }
+                }
+            </div>
+        </div>
+
+    </div>
+
+
+
+    <div class="container">
+        <div class="row justify-content-center">
+        <div class="col-6">
+                @if (Model != null && Model.BlogPosts.Any())
+                {
+                    foreach (var blogPost in Model.BlogPosts)
+                    {
+                        <div class="mb-5 bg-light box-shadow p-5 border-success">
+                            <img src="@blogPost.FeaturedImageUrl" alt="@blogPost.Heading"
+                            class="mb-2 d-block img-fluid" />
+
+                            <h2 class="mb-4">@blogPost.Heading</h2>
+                            <p class="mb-4">
+                                Author: @blogPost.Author
+                                <br />
+                                Published Date: @blogPost.PublishedDate.ToShortDateString()
+                            </p>
+
+                            <p class="mb-4">
+                                @foreach (var tag in blogPost.Tags)
+                                {
+                                    <span class="badge bg-secondary me-1">@tag.Name</span>
+                                }
+                            </p>
+
+                            <p class="mb-4">@blogPost.ShortDescription</p>
+                        @if (signInManager.IsSignedIn(User))
+                        {
+                            <a class="btn btn-dark"
+                               asp-area=""
+                               asp-controller="Blogs"
+                               asp-action="Index"
+                               asp-route-urlHandle="@blogPost.UrlHandle">Read More</a>
+                        }
+                        
+                        </div>
+
+                    }
+                }
+            </div>
+        </div>
+    </div>

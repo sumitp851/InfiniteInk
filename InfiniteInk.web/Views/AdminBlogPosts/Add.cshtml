@@ -1,0 +1,133 @@
+﻿@model InfiniteInk.web.Models.ViewModels.AddBlogPostRequest
+@{
+}
+<style>
+	
+</style>
+
+<div class="bg-primary bg-opacity-25 py-2">
+	<div class="container" style="color: #ff4500;">
+		<h1><i class="fas fa-blog"></i> Add Blog Post - Admin functionality</h1>
+	</div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+<div class="container py-3 mt-3" style="background-color: #f0f8ff; padding: 20px; border-radius: 15px;">
+	<form method="post">
+
+		<div class="mb-3">
+			<label class="form-label" style="color: #ff4500;"><i class="fas fa-heading"></i> Heading</label>
+			<input type="text" class="form-control" id="heading" asp-for="Heading" required style="border-color: #ff4500;" />
+			<span class="text-danger" asp-validation-for="Heading"></span>
+		</div>
+
+		<div class="mb-3">
+			<label class="form-label" style="color: #ff4500;"><i class="fas fa-file-alt"></i> Page Title</label>
+			<input type="text" class="form-control" id="pageTitle" asp-for="PageTitle" required style="border-color: #ff4500;" />
+			<span class="text-danger" asp-validation-for="PageTitle"></span>
+		</div>
+
+		<div class="mb-3">
+			<label class="form-label" style="color: #ff4500;"><i class="fas fa-align-left"></i> Content</label>
+			<textarea type="text" class="form-control" id="content" asp-for="Content" required style="border-color: #ff4500;"></textarea>
+			<span class="text-danger" asp-validation-for="Content"></span>
+		</div>
+
+		<div class="mb-3">
+			<label class="form-label" style="color: #ff4500;"><i class="fas fa-info-circle"></i> Short Description</label>
+			<input type="text" class="form-control" id="shortDescription" asp-for="ShortDescription" required style="border-color: #ff4500;" />
+			<span class="text-danger" asp-validation-for="ShortDescription"></span>
+		</div>
+
+		<div class="mb-3">
+			<label class="form-label" style="color: #ff4500;"><i class="fas fa-upload"></i> Featured Image Upload</label>
+			<input type="file" id="featuredImageUpload" class="form-control" required style="border-color: #ff4500;" />
+
+			<img src="" id="featuredImageDisplay" style="display:none;width: 300px;" required />
+
+		</div>
+
+		<div class="mb-3">
+			<label class="form-label" style="color: #ff4500;"><i class="fas fa-image"></i> Featured Image URL</label>
+			<input type="text" class="form-control" id="featuredImageUrl" asp-for="FeaturedImageUrl" required style="border-color: #ff4500;" />
+			<span class="text-danger" asp-validation-for="FeaturedImageUrl"></span>
+		</div>
+
+
+		<div class="mb-3">
+			<label class="form-label" style="color: #ff4500;"><i class="fas fa-link"></i> URL Handle</label>
+			<input type="text" class="form-control" id="urlHandle" asp-for="UrlHandle" required style="border-color: #ff4500;" />
+			<span class="text-danger" asp-validation-for="UrlHandle"></span>
+		</div>
+
+		<div class="mb-3">
+			<label class="form-label" style="color: #ff4500;"><i class="fas fa-calendar-alt"></i> Published Date</label>
+			<input type="date" class="form-control" id="publishedDate" asp-for="PublishedDate" required style="border-color: #ff4500;" />
+			<span class="text-danger" asp-validation-for="PublishedDate"></span>
+		</div>
+
+		<div class="mb-3">
+			<label class="form-label" style="color: #ff4500;"><i class="fas fa-user"></i> Author</label>
+			<input type="text" class="form-control" id="author" asp-for="Author" required style="border-color: #ff4500;" />
+		</div>
+
+		<div class="form-check mb-3">
+			<input class="form-check-input" type="checkbox" id="visible" asp-for="Visible">
+			<label class="form-check-label" style="color: #ff4500;">
+				<i class="fas fa-eye"></i> Is Visible ?
+			</label>
+		</div>
+
+		<div class="mb-3">
+			<label class="form-label" style="color: #ff4500;"><i class="fas fa-tags"></i> Tags</label>
+			<select class="form-select" style="border-color: #ff4500;"
+					asp-items="@Model.Tags"
+					asp-for="SelectedTags">
+			</select>
+		</div>
+
+		<div class="mb-3">
+			<button type="submit" class="btn btn-dark" style="background-color: #ff4500; border-color: #ff4500;"><i class="fas fa-save"></i> Save</button>
+		</div>
+	</form>
+</div>
+
+	@section Scripts {
+		<script>
+			var editor = new FroalaEditor('#content', {
+				imageUploadURL: '/api/images'
+			});
+
+
+			const featuredUploadElement = document.getElementById('featuredImageUpload');
+			const featuredImageUrlElement = document.getElementById('featuredImageUrl');
+			const featuredImageDisplayElement = document.getElementById('featuredImageDisplay');
+
+
+			async function uploadFeaturedImage(e) {
+				console.log(e.target.files[0]);
+
+				let data = new FormData();
+				data.append('file', e.target.files[0]);
+
+				await fetch('/api/images', {
+					method: 'POST',
+					headers: {
+						'Accept': '*/*',
+					},
+					body: data
+				}).then(response => response.json())
+					.then(result => {
+							console.log(result);
+						featuredImageUrlElement.value = result.link;
+						featuredImageDisplayElement.src = result.link;
+						featuredImageDisplayElement.style.display = 'block';
+					});
+			}
+
+
+			featuredUploadElement.addEventListener('change', uploadFeaturedImage);
+
+		</script>
+		}

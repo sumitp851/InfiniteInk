@@ -1,0 +1,71 @@
+﻿@model List<InfiniteInk.web.Models.Domain.Tag>
+
+@{
+}
+
+<style>
+    .table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+        .table thead {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .table tbody tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+    .badge {
+        color: white;
+        background-color: #f44336;
+    }
+
+    .edit-icon {
+        color: #4CAF50;
+    }
+</style>
+<div class="bg-secondary bg-opacity-10 py-2">
+    <div class="container">
+        <h1>Show all tags - Admin functionality</h1>
+    </div>
+
+    <div class="container py-5" >
+        @if (Model != null && Model.Any())
+        {
+                <table class="table">
+                    <thead>
+                        <tr>
+                        <th>Id</th>
+                        <th>Name</th>
+                        <th>Display Name</th>
+                        <th> </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var tag in Model)
+                    {
+                                <tr>
+                                <td>@tag.Id</td>
+                                 <td>@tag.Name</td>
+                                 <td>@tag.DisplayName</td>
+                                 <td>
+                                     <a asp-area=""
+                                     asp-controller="AdminTags"
+                                     asp-action="Edit"
+                                     asp-route-id="@tag.Id" class="btn btn-primary">
+                                         Edit
+                                     </a>
+                                 </td>
+                                </tr>
+                    }
+                    </tbody>
+                </table>
+        }
+        else
+        {
+                <p>No tags found!</p>
+        }
+    </div>

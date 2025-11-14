@@ -1,0 +1,79 @@
+﻿@model List<InfiniteInk.web.Models.Domain.BlogPost>
+@{
+}
+
+<style>
+    .table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+    .table thead {
+        background-color: #4CAF50;
+        color: white;
+    }
+    .table tbody tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+    .badge {
+        color: white;
+        background-color: #f44336;
+    }
+    .edit-icon {
+        color: #4CAF50;
+        
+    }
+    .btn{
+        width:80px;
+    }
+</style>
+<div class="bg-secondary bg-opacity-10 py-2">
+	<div class="container">
+		<h1>All Blog Post - Admin functionality</h1>
+	</div>
+
+<div class="container py-5">
+		@if (Model != null && Model.Any())
+		{
+
+    <table class="table">
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+        <thead>
+            <tr>
+                <td>Id</td>
+                <td>Heading</td>
+                <td>Tags</td>
+                <td></td>
+            </tr>
+        </thead>
+        <tbody>
+                    @foreach (var blogPost in Model)
+                    {
+                    <tr>
+                        <td>@blogPost.Id</td>
+                        <td>@blogPost.Heading</td>
+                        <td>
+                            <div class="d-flex">
+                                    @foreach (var tag in blogPost.Tags)
+                                    {
+                                        <span class="badge me-2">@tag.Name</span>
+                                    }
+                            </div>
+                        </td>
+                        <td>
+                            <a asp-area="" asp-controller="AdminBlogPosts" class="btn btn-primary" asp-action="Edit" asp-route-id="@blogPost.Id">
+                                <i class="edit-icon fas fa-edit"></i> Edit
+                            </a>
+                        </td>
+                    </tr>
+                    }
+        </tbody>
+    </table>
+	}
+		else
+		{
+				<p>No Post Found!</P>
+		}
+			</div>
+		
+		
+

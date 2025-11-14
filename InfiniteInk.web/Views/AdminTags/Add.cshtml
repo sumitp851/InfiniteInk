@@ -1,0 +1,32 @@
+﻿@model InfiniteInk.web.Models.ViewModels.AddTagRequest
+@{
+}
+
+<div class="bg-secondary bg-opacity-10 py-2">
+    <div class="container">
+        <h1>Add new tag-admin functionality</h1>
+    </div>
+
+</div>
+<div class="container py-5">
+    <form method="post">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+        <div class="mb-3" style="background-color: #f0f8ff; padding: 20px; border-radius: 15px;">
+            <label class="form-label" style="color: #ff4500;"><i class="fas fa-user"></i> Name</label>
+            <input type="text" class="form-control" id="name" asp-for="Name" required style="border-color: #ff4500;" />
+            <span class="text-danger" asp-validation-for="Name"></span>
+        </div>
+
+        <div class="mb-3" style="background-color: #f0f8ff; padding: 20px; border-radius: 15px;">
+            <label class="form-label" style="color: #ff4500;"><i class="fas fa-user-tag"></i> Display Name</label>
+            <input type="text" class="form-control" id="displayName" asp-for="DisplayName" required style="border-color: #ff4500;" />
+            <span class="text-danger" asp-validation-for="DisplayName"></span>
+        </div>
+
+        <div class="mb-3">
+            <button type="submit" class="btn btn-dark" style="background-color: #ff4500; border-color: #ff4500;"><i class="fas fa-paper-plane"></i> Submit</button>
+        </div>
+
+    </form>
+</div>
